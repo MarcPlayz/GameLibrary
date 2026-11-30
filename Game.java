@@ -8,12 +8,12 @@ import java.util.Scanner;
  * @version (a version number or a date)
  */
 public class Game{
-    private String name;
-    private int rating;
-    private String[] tags;
-    private double price;
-    HashSet<Genre> genreTags;
-    private Genre genre;
+    protected String name;
+    protected int rating;
+    protected String[] tags;
+    protected double price;
+    protected HashSet <Genre> genreTags;
+    protected Genre genre;
     public Game(String name) {
         this.name = name;
         //this.tags = tags;
