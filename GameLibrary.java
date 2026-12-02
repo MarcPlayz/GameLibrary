@@ -60,6 +60,7 @@ public class GameLibrary
 
         while (!exit) {
             switch (sc.nextLine()){
+
                 case "1":
 
                     break;
@@ -90,8 +91,8 @@ public class GameLibrary
                     addNewGame();
                     break;
                 case "0":
-                   exit = true;
-                   break;
+                   exit = true;                    
+                    break;
             }
         }
     }
