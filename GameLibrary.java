@@ -75,17 +75,14 @@ public class GameLibrary
 
         while (!exit) {
             switch (sc.nextLine()){
-                case "0":
-                   exit = true;
-                   break;
                 case "1":
-
+                    
                     break;
                 case "2":
                     listAllGames();
                     break;    
                 case "3":
-
+                    
                     break;
                 case "4":
                     
@@ -102,9 +99,13 @@ public class GameLibrary
                 case "8":
                     
                     break;
-                case "9": 
+
+                case "9":
                     
                     addNewGame();
+                    break;
+                case "0":
+                    exit = true;                    
                     break;
             }
             return;
@@ -115,5 +116,9 @@ public class GameLibrary
         System.out.println("Press Enter to return to menu...");
         sc.nextLine();
         printMenu();
+    }
+    
+    public HashSet<Game> getLibrary(){
+        return library;
     }
 }
