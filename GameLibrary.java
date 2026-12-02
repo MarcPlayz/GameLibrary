@@ -33,7 +33,7 @@ public class GameLibrary
         System.out.println(name + " has been added to your library!");
         endTask();
     }
-    
+
     public void printGameDetails(String game) {
         for (Game g : library) {
             if (g.getName() == game) {
@@ -84,6 +84,7 @@ public class GameLibrary
                 case "8":
                     
                     break;
+
                 case "9":
                     
                     addNewGame();
@@ -94,7 +95,7 @@ public class GameLibrary
             }
         }
     }
-    
+
     public void endTask() {
         System.out.println("Press Enter to return to menu...");
         sc.nextLine();
