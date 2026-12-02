@@ -32,7 +32,7 @@ public class GameLibrary
         System.out.println(name + " has been added to your library!");
         endTask();
     }
-    
+
     public void printGameDetails(String game) {
         for (Game g : library) {
             if (g.getName() == game) {
@@ -58,40 +58,42 @@ public class GameLibrary
         System.out.println("0. EXIT");
 
         while (!exit) {
-            if (sc.nextLine().equals("0")) {
-                exit = true;
-            }
-            else if (sc.nextLine().equals("1")) {
+            switch (sc.nextLine()){
+                case "0":
+                   exit = true;
+                   break;
+                case "1":
 
-            }
-            else if (sc.nextLine().equals("2")) {
-                System.out.println(library.toArray());
-            }
-            else if (sc.nextLine().equals("3")) {
+                    break;
+                case "2":
+                    System.out.println(library.toArray());
+                    break;    
+                case "3":
 
-            }
-            else if (sc.nextLine().equals("4")) {
-
-            }
-            else if (sc.nextLine().equals("5")) {
-
-            }
-            else if (sc.nextLine().equals("6")) {
-
-            }
-            else if (sc.nextLine().equals("7")) {
-
-            }
-            else if (sc.nextLine().equals("8")) {
-
-            }
-            else if (sc.nextLine().equals("9")) {
-                addNewGame();
+                    break;
+                case "4":
+                    
+                    break;
+                case "5":
+                    
+                    break;
+                case "6":
+                    
+                    break;
+                case "7":
+                    
+                    break;
+                case "8":
+                    
+                    break;
+                case "9": 
+                    
+                    addNewGame();
+                    break;
             }
         }
-
     }
-    
+
     public void endTask() {
         System.out.println("Press Enter to return to menu...");
         sc.nextLine();
