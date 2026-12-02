@@ -23,6 +23,7 @@ public class GameLibrary
 
     public void addGame(Game game) {
         library.add(game);
+        game.addGenre();
     }
 
     public void addNewGame() {
@@ -33,14 +34,29 @@ public class GameLibrary
         endTask();
     }
 
-    public void printGameDetails(String game) {
+    public void listAllGames() {
+        if (library.size() == 0) {
+            System.out.println("You have no games in your library!");
+        }
+        else {
+            for (Game g : library) {
+                System.out.println(g.getName());
+            }
+        }
+        endTask();
+    }
+    
+    public void printGameDetails() {
+        System.out.println("What game would you like to print the details of?");
+        String game = sc.nextLine();
         for (Game g : library) {
-            if (g.getName() == game) {
+            if (g.getName().equals(game)) {
                 System.out.println("Name: " + g.getName());
                 System.out.println("Tags: " + g.getGenreTags());
                 System.out.println("Rating: " + g.getRating());
             }
         }
+        endTask();
     }
 
     public void printMenu() {
@@ -66,7 +82,7 @@ public class GameLibrary
 
                     break;
                 case "2":
-                    System.out.println(library.toArray());
+                    listAllGames();
                     break;    
                 case "3":
 
@@ -75,7 +91,7 @@ public class GameLibrary
                     
                     break;
                 case "5":
-                    
+                    printGameDetails();
                     break;
                 case "6":
                     
@@ -91,6 +107,7 @@ public class GameLibrary
                     addNewGame();
                     break;
             }
+            return;
         }
     }
 
