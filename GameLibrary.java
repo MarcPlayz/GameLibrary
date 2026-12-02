@@ -49,6 +49,7 @@ public class GameLibrary
     public void printGameDetails() {
         System.out.println("What game would you like to print the details of?");
         String game = sc.nextLine();
+        game = game.toString();
         for (Game g : library) {
             if (g.getName().equals(game)) {
                 System.out.println("Name: " + g.getName());

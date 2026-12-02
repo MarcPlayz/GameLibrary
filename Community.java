@@ -14,8 +14,6 @@ public class Community extends GameLibrary
         return reviewRating;
     }
     
-    
-    
     public void gameRating(String game, int reviewRating){
         for(Game g : super.getLibrary()){
             if(g.getName() == game){
