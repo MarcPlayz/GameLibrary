@@ -105,7 +105,7 @@ public class GameLibrary
                     addNewGame();
                     break;
                 case "0":
-                    exit = true;                    
+                    exit = true;
                     break;
             }
             return;
