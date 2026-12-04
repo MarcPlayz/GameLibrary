@@ -15,7 +15,7 @@ public class Game{
     protected double hours;
     public Game(String name) {
         this.name = name;
-        //this.tags = tags;
+        //this.tags =  tags;
         this.rating = 0;
         this.hours = 0;
         genreTags = new HashSet<>();
