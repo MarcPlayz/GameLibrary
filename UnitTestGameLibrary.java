@@ -46,5 +46,13 @@ public class UnitTestGameLibrary
         GameLibrary gameLibr1 = new GameLibrary();
     }
 
+    @Test
+    public void testGetter()
+    {
+        Game game1 = new Game("Cyberpunk");
+        assertEquals(game1, game1.getName());
+        game1.setRating(5);
+    }
 }
+
 

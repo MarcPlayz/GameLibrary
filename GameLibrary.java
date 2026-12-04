@@ -30,19 +30,15 @@ public class GameLibrary
         System.out.println("Enter game title:");
         String name = sc.nextLine();
         System.out.println("What kind of game is " + name + "?");
-        System.out.println("Racing");
-        System.out.println("RPG");
-        System.out.println("None of the above");
+        System.out.println("Singleplayer");
+        System.out.println("Multiplayer");
         String type = sc.nextLine().toLowerCase();
         switch (type) {
-            case "none of the above":
-                addGame(new Game(name));
+            case "singleplayer":
+                addGame(new SinglePlayerGame(name));
                 break;
-            case "racing":
-                addGame(new RacingGame(name));
-                break;
-            case "rpg":
-                addGame(new RpgGame(name));
+            case "multiplayer":
+                addGame(new MultiPlayerGame(name));
                 break;
         }
         System.out.println(name + " has been added to your library!");

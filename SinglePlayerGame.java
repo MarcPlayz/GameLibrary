@@ -1,18 +1,21 @@
 import java.util.HashSet;
 
 /**
- * Write a description of class RpgGame here.
+ * Write a description of class RacingGame here.
  *
  * @author (your name)
  * @version (a version number or a date)
  */
-public class RpgGame extends Game
+public class SinglePlayerGame extends Game
 {
+
     //private Genre racingGenre = Genre.RACING;
     private int numLaps;
     private int drivers;
+
     
-    public RpgGame(String name) {
+    public SinglePlayerGame(String name) {
         super(name);
+        
     }
 }
