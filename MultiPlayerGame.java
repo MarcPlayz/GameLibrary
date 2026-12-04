@@ -8,11 +8,10 @@ import java.util.HashSet;
  */
 public class MultiPlayerGame extends Game
 {
-    //private Genre racingGenre = Genre.RACING;
-    private int numLaps;
-    private int drivers;
+    private int players = 0;
     
     public MultiPlayerGame(String name) {
         super(name);
+        players = 1 + (int) (Math.random() * ((100 - 1) + 1));
     }
 }

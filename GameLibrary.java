@@ -1,5 +1,7 @@
 import java.util.HashSet;
 import java.util.Scanner;
+import java.util.Arrays;
+import java.util.Comparator;
 
 /**
  * Write a description of class Library here.
@@ -10,7 +12,6 @@ import java.util.Scanner;
 public class GameLibrary
 {
     private int numGames = 0;
-    private double libraryValue = 0.0;
     private HashSet<Game> library;
 
     private Scanner sc;
@@ -107,6 +108,7 @@ public class GameLibrary
                     
                     break;
                 case "5":
+                    printTopRated();
                     
                     break;
                 case "6":
@@ -114,9 +116,6 @@ public class GameLibrary
                     
                     break;
                 case "7":
-                    
-                    break;
-                case "8":
                     
                     break;
                 case "0":
@@ -163,7 +162,6 @@ public class GameLibrary
             System.out.println("Game does not exist");
         }
         endTask();
-
     }
     
     public void recordGameSession() {
@@ -173,7 +171,7 @@ public class GameLibrary
         for (Game g : library) {
             if (g.getName().equals(name)) {
                 found = true;
-                System.out.println("What would you like to rate it?");
+                System.out.println("How many hours did you play?");
                 while (found) {
                     double hours = sc.nextDouble();
                     if (hours > 0){
@@ -182,7 +180,7 @@ public class GameLibrary
                         break;
                     }
                     else if (hours <= 0) {
-                        System.out.println("Error: input a valid amount  0");
+                        System.out.println("Error: input an amount above 0");
                         continue;
                     }
                 }
@@ -191,5 +189,16 @@ public class GameLibrary
         if (!found) {
             System.out.println("Game does not exist");
         }
+    }
+    
+    public void printTopRated() {
+        Game[] games = library.toArray(new Game[0]);
+        Arrays.sort(games, Comparator.comparingInt(Game::getRating).reversed());
+        for (Game g : games) {
+            System.out.println(g.getName());
+            System.out.println(g.getRating());
+            System.out.println();
+        }
+        endTask();
     }
 }

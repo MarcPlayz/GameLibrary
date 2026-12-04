@@ -8,14 +8,7 @@ import java.util.HashSet;
  */
 public class SinglePlayerGame extends Game
 {
-
-    //private Genre racingGenre = Genre.RACING;
-    private int numLaps;
-    private int drivers;
-
-    
     public SinglePlayerGame(String name) {
         super(name);
-        
     }
 }
