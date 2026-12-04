@@ -62,7 +62,7 @@ public class GameLibrary
     }
     
     public void printGameDetails() {
-        System.out.println("What game would you like to print the details of?");
+        System.out.println("What game would you like to list the details of?");
         String game = sc.nextLine();
         game = game.toString();
         boolean found = false;
@@ -80,51 +80,48 @@ public class GameLibrary
         }
         endTask();
     }
-
+    
     public void printMenu() {
         boolean exit = false;
 
-        System.out.println("1. Print library details");
+        System.out.println("1. Add game");
         System.out.println("2. List all games");
-        System.out.println("3. List games by genre, platform, age ratings");
-        System.out.println("4. List top-rated games");
-        System.out.println("5. Print game details");
+        System.out.println("3. List game details");
+        System.out.println("4. List library details");
+        System.out.println("5. List Top-rated games");
         System.out.println("6. Rate a game");
         System.out.println("7. Record a game session");
-        System.out.println("8. Print game session log");
-        System.out.println("9. Add your own game");
         System.out.println("0. EXIT");
 
         while (!exit) {
             switch (sc.nextLine()){
                 case "1":
+                    addNewGame();
                     
                     break;
                 case "2":
                     listAllGames();
+                    
                     break;    
                 case "3":
+                    printGameDetails();
                     
                     break;
                 case "4":
                     
                     break;
                 case "5":
-                    printGameDetails();
+                    
                     break;
                 case "6":
                     gameRating();
+                    
                     break;
                 case "7":
                     
                     break;
                 case "8":
                     
-                    break;
-
-                case "9":
-                    
-                    addNewGame();
                     break;
                 case "0":
                     exit = true;
