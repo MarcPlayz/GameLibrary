@@ -14,6 +14,7 @@ public class Community extends GameLibrary
         return reviewRating;
     }
     
+    // when adding game to library, needs to rate it
     public void gameRating(String game, int reviewRating){
         for(Game g : super.getLibrary()){
             if(g.getName() == game){
@@ -23,17 +24,8 @@ public class Community extends GameLibrary
                     System.out.println("You reviewd " + g.getName() + " a " + reviewRating);
                 }
                 else{
-                    System.out.println("false");
+                    System.out.println("input a valid rating");
                 }
-            }
-        }
-        
-        while(reviewRating > 0 && reviewRating < 5){
-            if(reviewRating < 0){
-                System.out.println("Input valid rating");
-            }
-            else if(reviewRating > 5){
-                System.out.println("Input valid rating");
             }
         }
     }
