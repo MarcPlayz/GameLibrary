@@ -23,13 +23,11 @@ public class Game{
 
     public void addGenre(){
         Scanner scanner = new Scanner(System.in);
-        System.out.println("Would you like to add another genre to the game?");
-
+        System.out.println("Would you like to add a genre to the game?");
         String answer = scanner.nextLine();
         if(answer.equalsIgnoreCase("yes")){
             System.out.println("Here is a list of current genres to add:");
             for(Genre genre : genre.values()){
-                int value = 1;
                 System.out.println(genre);
             }
             answer = scanner.nextLine();
@@ -37,44 +35,57 @@ public class Game{
                 case "ACTION":
                     genreTags.add(genre.ACTION);
                     System.out.println("You have added action to " + getName());
+                    addGenre();
                     break;
                 case "ADVENTURE":
                     genreTags.add(genre.ADVENTURE);
                     System.out.println("You have added adventure to " + getName());
+                    addGenre();
                     break;
                 case "HORROR":
                     genreTags.add(genre.HORROR);
                     System.out.println("You have added horror to " + getName());
+                    addGenre();
                     break;
                 case "RACING":
                     genreTags.add(genre.RACING);
                     System.out.println("You have added racing to " + getName());
-                    break;
-                case "RPG":
-                    genreTags.add(genre.RPG);
-                    System.out.println("You have added RPG to " + getName());
+                    addGenre();
                     break;
                 case "SURVIVAL":
                     genreTags.add(genre.SURVIVAL);
                     System.out.println("You have added survival to " + getName());
+                    addGenre();
                     break;
             }
         }
     }
+    
+    public void addAnotherGenre(){
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("Would you like to add another genre?");
+        String answer = scanner.nextLine();
+        if(answer.equalsIgnoreCase("yes")){
+            addGenre();
+        }
+        else{
+            return;
+        }
+    }
 
-    public String getName() {
+    public String getName(){
         return name;
     }
 
-    public int getRating() {
+    public int getRating(){
         return rating;
     }
-    
+
     public void setRating(int rating){
         this.rating = rating;
-        
+
     }
-    
+
     public String getGenreTags() {
         Iterator<Genre> it = genreTags.iterator();
         String t = "";

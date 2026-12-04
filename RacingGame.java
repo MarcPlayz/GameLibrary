@@ -8,9 +8,10 @@ import java.util.HashSet;
  */
 public class RacingGame extends Game
 {
-    private Genre racingGenre = Genre.RACING;
+    
     
     public RacingGame(String name) {
         super(name);
+        
     }
 }

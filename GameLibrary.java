@@ -92,7 +92,7 @@ public class GameLibrary
                     printGameDetails();
                     break;
                 case "6":
-                    
+                   callGameRating();
                     break;
                 case "7":
                     
@@ -121,5 +121,35 @@ public class GameLibrary
     
     public HashSet<Game> getLibrary(){
         return library;
+    }
+
+    public void callGameRating(){
+        // Community cm = new Community();
+        System.out.println("Which game would you like to rate?");
+        String name = sc.nextLine();
+        System.out.println("What would you like to rate it?");
+        int rating = sc.nextInt();
+        // for(Game g: library){
+            // if(g.getName() != ){
+                // System.out.println("This game does not exist");
+            // }
+        // }
+        gameRating(name, rating);
+        endTask();
+    }
+    
+    public void gameRating(String game, int reviewRating){
+        for(Game g : library){
+            if(g.getName().equals(game)){
+                if(reviewRating >= 0 && reviewRating <= 5){
+                    System.out.println("valid");
+                    g.setRating(reviewRating);
+                    System.out.println("You reviewed " + g.getName() + " a " + reviewRating);
+                }
+            }
+            else{
+                    System.out.println("Game does not exist");
+                }
+        }
     }
 }
