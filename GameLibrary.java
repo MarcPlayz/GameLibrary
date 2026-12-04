@@ -62,7 +62,7 @@ public class GameLibrary
     }
     
     public void printGameDetails() {
-        System.out.println("What game would you like to print the details of?");
+        System.out.println("What game would you like to list the details of?");
         String game = sc.nextLine();
         game = game.toString();
         boolean found = false;
@@ -70,8 +70,9 @@ public class GameLibrary
             if (g.getName().equals(game)) {
                 found = true;
                 System.out.println("Name: " + g.getName());
-                System.out.println("Tags: " + g.getGenreTags());
                 System.out.println("Rating: " + g.getRating());
+                System.out.println("Genres: " + g.getGenreTags());
+                System.out.println("Hours played: " + g.getHours());
             }
         }
         if (!found) {
@@ -79,51 +80,48 @@ public class GameLibrary
         }
         endTask();
     }
-
+    
     public void printMenu() {
         boolean exit = false;
 
-        System.out.println("1. Print library details");
+        System.out.println("1. Add game");
         System.out.println("2. List all games");
-        System.out.println("3. List games by genre, platform, age ratings");
-        System.out.println("4. List top-rated games");
-        System.out.println("5. Print game details");
+        System.out.println("3. List game details");
+        System.out.println("4. List library details");
+        System.out.println("5. List Top-rated games");
         System.out.println("6. Rate a game");
-        System.out.println("7. Start a game session");
-        System.out.println("8. Print game session log");
-        System.out.println("9. Add a game");
+        System.out.println("7. Record a game session");
         System.out.println("0. EXIT");
 
         while (!exit) {
             switch (sc.nextLine()){
                 case "1":
+                    addNewGame();
                     
                     break;
                 case "2":
                     listAllGames();
+                    
                     break;    
                 case "3":
+                    printGameDetails();
                     
                     break;
                 case "4":
                     
                     break;
                 case "5":
-                    printGameDetails();
+                    
                     break;
                 case "6":
                     gameRating();
+                    
                     break;
                 case "7":
                     
                     break;
                 case "8":
                     
-                    break;
-
-                case "9":
-
-                    addNewGame();
                     break;
                 case "0":
                     exit = true;
@@ -154,7 +152,6 @@ public class GameLibrary
                 while (found) {
                     int rating = sc.nextInt();
                     if (rating >= 0 && rating <= 5){
-                        System.out.println("valid");
                         g.setRating(rating);
                         System.out.println("You reviewed " + g.getName() + " a " + rating);
                         break;
@@ -171,5 +168,32 @@ public class GameLibrary
         }
         endTask();
 
+    }
+    
+    public void recordGameSession() {
+        System.out.println("What game did you play?");
+        String name = sc.nextLine();
+        boolean found = false;
+        for (Game g : library) {
+            if (g.getName().equals(name)) {
+                found = true;
+                System.out.println("What would you like to rate it?");
+                while (found) {
+                    double hours = sc.nextDouble();
+                    if (hours > 0){
+                        g.addHours(hours);
+                        System.out.println("You added " + hours + " hours to " + g.getName());
+                        break;
+                    }
+                    else if (hours <= 0) {
+                        System.out.println("Error: input a valid amount  0");
+                        continue;
+                    }
+                }
+            }
+        }
+        if (!found) {
+            System.out.println("Game does not exist");
+        }
     }
 }

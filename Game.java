@@ -14,16 +14,19 @@ public class Game{
     protected double price;
     protected HashSet <Genre> genreTags;
     protected Genre genre;
+    protected double hours;
     public Game(String name) {
         this.name = name;
         //this.tags = tags;
         this.rating = 0;
+        this.hours = 0;
         genreTags = new HashSet<>();
     }
 
     public void addGenre(){
         Scanner scanner = new Scanner(System.in);
         System.out.println("Would you like to add a genre to the game?");
+
         String answer = scanner.nextLine();
         if(answer.equalsIgnoreCase("yes")){
             System.out.println("Here is a list of current genres to add:");
@@ -88,7 +91,14 @@ public class Game{
 
     public void setRating(int rating){
         this.rating = rating;
-
+    }
+    
+    public void addHours(double hours){
+        this.hours += hours;
+    }
+    
+    public double getHours() {
+        return hours;
     }
 
     public String getGenreTags() {
