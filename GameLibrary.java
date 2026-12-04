@@ -70,8 +70,9 @@ public class GameLibrary
             if (g.getName().equals(game)) {
                 found = true;
                 System.out.println("Name: " + g.getName());
-                System.out.println("Tags: " + g.getGenreTags());
                 System.out.println("Rating: " + g.getRating());
+                System.out.println("Genres: " + g.getGenreTags());
+                System.out.println("Hours played: " + g.getHours());
             }
         }
         if (!found) {
@@ -89,7 +90,7 @@ public class GameLibrary
         System.out.println("4. List top-rated games");
         System.out.println("5. Print game details");
         System.out.println("6. Rate a game");
-        System.out.println("7. Start a game session");
+        System.out.println("7. Record a game session");
         System.out.println("8. Print game session log");
         System.out.println("9. Add your own game");
         System.out.println("0. EXIT");
@@ -154,7 +155,6 @@ public class GameLibrary
                 while (found) {
                     int rating = sc.nextInt();
                     if (rating >= 0 && rating <= 5){
-                        System.out.println("valid");
                         g.setRating(rating);
                         System.out.println("You reviewed " + g.getName() + " a " + rating);
                         break;
@@ -170,5 +170,32 @@ public class GameLibrary
             System.out.println("Game does not exist");
         }
         endTask();
+    }
+    
+    public void recordGameSession() {
+        System.out.println("What game did you play?");
+        String name = sc.nextLine();
+        boolean found = false;
+        for (Game g : library) {
+            if (g.getName().equals(name)) {
+                found = true;
+                System.out.println("What would you like to rate it?");
+                while (found) {
+                    double hours = sc.nextDouble();
+                    if (hours > 0){
+                        g.addHours(hours);
+                        System.out.println("You added " + hours + " hours to " + g.getName());
+                        break;
+                    }
+                    else if (hours <= 0) {
+                        System.out.println("Error: input a valid amount  0");
+                        continue;
+                    }
+                }
+            }
+        }
+        if (!found) {
+            System.out.println("Game does not exist");
+        }
     }
 }

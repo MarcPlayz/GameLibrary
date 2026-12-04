@@ -14,10 +14,12 @@ public class Game{
     protected double price;
     protected HashSet <Genre> genreTags;
     protected Genre genre;
+    protected double hours;
     public Game(String name) {
         this.name = name;
         //this.tags = tags;
         this.rating = 0;
+        this.hours = 0;
         genreTags = new HashSet<>();
     }
 
@@ -64,7 +66,14 @@ public class Game{
     
     public void setRating(int rating){
         this.rating = rating;
-        
+    }
+    
+    public void addHours(double hours){
+        this.hours += hours;
+    }
+    
+    public double getHours() {
+        return hours;
     }
     
     public String getGenreTags() {
