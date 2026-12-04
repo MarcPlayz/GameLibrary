@@ -29,7 +29,22 @@ public class GameLibrary
     public void addNewGame() {
         System.out.println("Enter game title:");
         String name = sc.nextLine();
-        addGame(new Game(name));
+        System.out.println("What kind of game is " + name + "?");
+        System.out.println("Racing");
+        System.out.println("RPG");
+        System.out.println("None of the above");
+        String type = sc.nextLine().toLowerCase();
+        switch (type) {
+            case "none of the above":
+                addGame(new Game(name));
+                break;
+            case "racing":
+                addGame(new RacingGame(name));
+                break;
+            case "rpg":
+                addGame(new RpgGame(name));
+                break;
+        }
         System.out.println(name + " has been added to your library!");
         endTask();
     }

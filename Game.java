@@ -46,14 +46,6 @@ public class Game{
                     genreTags.add(genre.HORROR);
                     System.out.println("You have added horror to " + getName());
                     break;
-                case "RACING":
-                    genreTags.add(genre.RACING);
-                    System.out.println("You have added racing to " + getName());
-                    break;
-                case "RPG":
-                    genreTags.add(genre.RPG);
-                    System.out.println("You have added RPG to " + getName());
-                    break;
                 case "SURVIVAL":
                     genreTags.add(genre.SURVIVAL);
                     System.out.println("You have added survival to " + getName());
