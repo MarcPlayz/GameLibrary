@@ -22,8 +22,9 @@ public class Game{
     }
 
     public void addGenre(){
-        Scanner scanner = new Scanner(System.in);
         System.out.println("Would you like to add another genre to the game?");
+        Scanner scanner = new Scanner(System.in);
+        // System.out.println("Would you like to add another genre to the game?");
 
         String answer = scanner.nextLine();
         if(answer.equalsIgnoreCase("yes")){
