@@ -29,7 +29,22 @@ public class GameLibrary
     public void addNewGame() {
         System.out.println("Enter game title:");
         String name = sc.nextLine();
-        addGame(new Game(name));
+        System.out.println("What kind of game is " + name + "?");
+        System.out.println("Racing");
+        System.out.println("RPG");
+        System.out.println("None of the above");
+        String type = sc.nextLine().toLowerCase();
+        switch (type) {
+            case "none of the above":
+                addGame(new Game(name));
+                break;
+            case "racing":
+                addGame(new RacingGame(name));
+                break;
+            case "rpg":
+                addGame(new RpgGame(name));
+                break;
+        }
         System.out.println(name + " has been added to your library!");
         endTask();
     }
@@ -50,12 +65,17 @@ public class GameLibrary
         System.out.println("What game would you like to print the details of?");
         String game = sc.nextLine();
         game = game.toString();
+        boolean found = false;
         for (Game g : library) {
             if (g.getName().equals(game)) {
+                found = true;
                 System.out.println("Name: " + g.getName());
                 System.out.println("Tags: " + g.getGenreTags());
                 System.out.println("Rating: " + g.getRating());
             }
+        }
+        if (!found) {
+            System.out.println("Game does not exist");
         }
         endTask();
     }
@@ -71,7 +91,7 @@ public class GameLibrary
         System.out.println("6. Rate a game");
         System.out.println("7. Start a game session");
         System.out.println("8. Print game session log");
-        System.out.println("9. Add your own game");
+        System.out.println("9. Add a game");
         System.out.println("0. EXIT");
 
         while (!exit) {
@@ -92,7 +112,7 @@ public class GameLibrary
                     printGameDetails();
                     break;
                 case "6":
-                   callGameRating();
+                    gameRating();
                     break;
                 case "7":
                     
@@ -102,7 +122,7 @@ public class GameLibrary
                     break;
 
                 case "9":
-                    
+
                     addNewGame();
                     break;
                 case "0":
@@ -123,33 +143,33 @@ public class GameLibrary
         return library;
     }
 
-    public void callGameRating(){
-        // Community cm = new Community();
-        System.out.println("Which game would you like to rate?");
+    public void gameRating(){
+        System.out.println("What game would you like to rate?");
         String name = sc.nextLine();
-        System.out.println("What would you like to rate it?");
-        int rating = sc.nextInt();
-        // for(Game g: library){
-            // if(g.getName() != ){
-                // System.out.println("This game does not exist");
-            // }
-        // }
-        gameRating(name, rating);
-        endTask();
-    }
-    
-    public void gameRating(String game, int reviewRating){
-        for(Game g : library){
-            if(g.getName().equals(game)){
-                if(reviewRating >= 0 && reviewRating <= 5){
-                    System.out.println("valid");
-                    g.setRating(reviewRating);
-                    System.out.println("You reviewed " + g.getName() + " a " + reviewRating);
+        boolean found = false;
+        for(Game g : library) {
+            if(g.getName().equals(name)) {
+                found = true;
+                System.out.println("What would you like to rate it?");
+                while (found) {
+                    int rating = sc.nextInt();
+                    if (rating >= 0 && rating <= 5){
+                        System.out.println("valid");
+                        g.setRating(rating);
+                        System.out.println("You reviewed " + g.getName() + " a " + rating);
+                        break;
+                    }
+                    else if (rating < 0 || rating > 5) {
+                        System.out.println("Error: input a valid rating from 0 to 5");
+                        continue;
+                    }
                 }
             }
-            else{
-                    System.out.println("Game does not exist");
-                }
         }
+        if (!found) {
+            System.out.println("Game does not exist");
+        }
+        endTask();
+
     }
 }
