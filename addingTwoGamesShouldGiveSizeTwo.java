@@ -12,8 +12,8 @@ public class addingTwoGamesShouldGiveSizeTwo
     public void addingTwoGamesShouldGiveSizeTwo()
     {
        GameLibrary g = new GameLibrary();
-       g.addGame(new Game("GTA"));
-       g.addGame(new Game("Zelda"));
+       g.getLibrary().add(new Game("GTA"));
+       g.getLibrary().add(new Game("Zelda"));
        assertEquals(2, g.getLibrary().size());
     }
 

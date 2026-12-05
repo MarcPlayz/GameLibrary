@@ -14,4 +14,8 @@ public class MultiPlayerGame extends Game
         super(name);
         players = 1 + (int) (Math.random() * ((100 - 1) + 1));
     }
+    
+    public int getPlayers() {
+        return players;
+    }
 }

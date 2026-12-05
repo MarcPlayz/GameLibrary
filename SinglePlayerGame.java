@@ -8,7 +8,14 @@ import java.util.HashSet;
  */
 public class SinglePlayerGame extends Game
 {
+    private int completionPercent;
+    
     public SinglePlayerGame(String name) {
         super(name);
+        completionPercent = 0;
+    }
+    
+    public int getCompletionPercent() {
+        return completionPercent;
     }
 }

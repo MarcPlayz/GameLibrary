@@ -50,8 +50,9 @@ public class UnitTestGameLibrary
     public void testGetter()
     {
         Game game1 = new Game("Cyberpunk");
-        assertEquals(game1, game1.getName());
+        assertEquals("Cyberpunk", game1.getName());
         game1.setRating(5);
+        assertEquals(5, game1.getRating());
     }
 }
 

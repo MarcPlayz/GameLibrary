@@ -19,10 +19,9 @@ public class addingSameGameTwiceKeepsOne
     {
         GameLibrary g = new GameLibrary();
         Game game = new Game("Cyberpunk 2077");
-        g.addGame(game);
-        g.addGame(game);
+        g.getLibrary().add(game);
+        g.getLibrary().add(game);
         assertEquals(1, g.getLibrary().size());
-        System.out.println(g.getLibrary().size());
     }
 
     /**

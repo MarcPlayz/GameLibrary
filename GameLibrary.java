@@ -16,10 +16,13 @@ public class GameLibrary
 
     private Scanner sc;
 
+    public static void main(String[] args) {
+        new GameLibrary().printMenu();
+    }
+    
     public GameLibrary() {
         library = new HashSet<>();
         sc = new Scanner(System.in);
-        printMenu();
     }
 
     public void addGame(Game game) {
