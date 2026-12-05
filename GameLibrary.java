@@ -97,29 +97,24 @@ public class GameLibrary
             switch (sc.nextLine()){
                 case "1":
                     addNewGame();
-                    
                     break;
                 case "2":
                     listAllGames();
-                    
                     break;    
                 case "3":
                     printGameDetails();
-                    
                     break;
                 case "4":
-                    
+                    listLibraryDetails();
                     break;
                 case "5":
                     printTopRated();
-                    
                     break;
                 case "6":
                     gameRating();
-                    
                     break;
                 case "7":
-                    
+                    recordGameSession();
                     break;
                 case "0":
                     exit = true;
@@ -192,6 +187,7 @@ public class GameLibrary
         if (!found) {
             System.out.println("Game does not exist");
         }
+        endTask();
     }
     
     public void printTopRated() {
@@ -200,6 +196,17 @@ public class GameLibrary
         for (Game g : games) {
             System.out.println(g.getName());
             System.out.println(g.getRating());
+            System.out.println();
+        }
+        endTask();
+    }
+    
+    public void listLibraryDetails() {
+        for (Game g : library) {
+            System.out.println("Name: " + g.getName());
+            System.out.println("Rating: " + g.getRating());
+            System.out.println("Genres: " + g.getGenreTags());
+            System.out.println("Hours played: " + g.getHours());
             System.out.println();
         }
         endTask();
