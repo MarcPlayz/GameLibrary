@@ -6,8 +6,8 @@ import java.util.Comparator;
 /**
  * Write a description of class Library here.
  *
- * @author (your name)
- * @version (a version number or a date)
+ * @author Marc, Diego, Peter
+ * @version December 7, 2026
  */
 public class GameLibrary
 {
@@ -16,20 +16,54 @@ public class GameLibrary
 
     private Scanner sc;
 
+    /**
+     * Entry point of the program. Creates an empty game library and shows the main menu.
+     *
+     * @param args command-line arguments (not used)
+     */
     public static void main(String[] args) {
-        new GameLibrary().printMenu();
+        GameLibrary gl = new GameLibrary();
+        gl.addStarterGames();
+        gl.printMenu();
     }
-    
+
+    /**
+     * Creates an empty game library and prepares a Scanner to read user input from the console.
+     */
     public GameLibrary() {
         library = new HashSet<>();
         sc = new Scanner(System.in);
     }
 
+    /**
+     * Adds a few example games to the library. Called from main so that
+     * a new GameLibrary used in the unit tests starts empty.
+     */
+    public void addStarterGames() {
+        library.add(new SinglePlayerGame("GTA 6"));
+        library.add(new SinglePlayerGame("Zelda"));
+        library.add(new SinglePlayerGame("Cyberpunk"));
+        library.add(new MultiPlayerGame("Call of Duty"));
+        library.add(new MultiPlayerGame("Fortnite"));
+        library.add(new MultiPlayerGame("Rocket League"));
+    }
+    
+    /**
+     * Adds a game to the library, then prompts the user to assign genres to it.
+     * Since the library is a set, adding a game that is already present does not create a duplicate.
+     *
+     * @param game the game to add to the library
+     */
     public void addGame(Game game) {
         library.add(game);
         game.addGenre();
     }
 
+    /**
+     * Asks the user for a game title and whether it is singleplayer or multiplayer,
+     * creates the matching game type and adds it to the library.
+     * Afterwards, waits for the user to press Enter and returns to the menu.
+     */
     public void addNewGame() {
         System.out.println("Enter game title:");
         String name = sc.nextLine();
@@ -49,6 +83,10 @@ public class GameLibrary
         endTask();
     }
 
+    /**
+     * Prints the name of every game in the library, or a message if the library is empty.
+     * Afterwards, waits for the user to press Enter and returns to the menu.
+     */
     public void listAllGames() {
         if (library.size() == 0) {
             System.out.println("You have no games in your library!");
@@ -61,6 +99,11 @@ public class GameLibrary
         endTask();
     }
     
+    /**
+     * Asks the user for a game name and prints that game's name, rating, genres and hours played.
+     * Prints "Game does not exist" if no game in the library has that name.
+     * Afterwards, waits for the user to press Enter and returns to the menu.
+     */
     public void printGameDetails() {
         System.out.println("What game would you like to list the details of?");
         String game = sc.nextLine();
@@ -81,6 +124,11 @@ public class GameLibrary
         endTask();
     }
     
+    /**
+     * Prints the main menu, reads the user's choice and runs the matching action:
+     * add a game, list games, show game or library details, show top-rated games,
+     * rate a game or record a game session. Entering "0" exits the menu.
+     */
     public void printMenu() {
         boolean exit = false;
 
@@ -124,16 +172,31 @@ public class GameLibrary
         }
     }
 
+    /**
+     * Pauses until the user presses Enter, then shows the main menu again.
+     * Called at the end of each menu action.
+     */
     public void endTask() {
         System.out.println("Press Enter to return to menu...");
         sc.nextLine();
         printMenu();
     }
     
+    /**
+     * Returns the set of games stored in this library.
+     *
+     * @return the library's games
+     */
     public HashSet<Game> getLibrary(){
         return library;
     }
 
+    /**
+     * Asks the user for a game name and a rating, then saves the rating on that game.
+     * The rating must be a whole number from 0 to 5; otherwise the user is asked again.
+     * Prints "Game does not exist" if no game in the library has that name.
+     * Afterwards, waits for the user to press Enter and returns to the menu.
+     */
     public void gameRating(){
         System.out.println("What game would you like to rate?");
         String name = sc.nextLine();
@@ -162,6 +225,12 @@ public class GameLibrary
         endTask();
     }
     
+    /**
+     * Asks the user which game they played and for how many hours, then adds the hours to
+     * that game's total. The hours must be greater than 0; otherwise the user is asked again.
+     * Prints "Game does not exist" if no game in the library has that name.
+     * Afterwards, waits for the user to press Enter and returns to the menu.
+     */
     public void recordGameSession() {
         System.out.println("What game did you play?");
         String name = sc.nextLine();
@@ -190,6 +259,10 @@ public class GameLibrary
         endTask();
     }
     
+    /**
+     * Prints every game's name and rating, sorted from the highest rating to the lowest.
+     * Afterwards, waits for the user to press Enter and returns to the menu.
+     */
     public void printTopRated() {
         Game[] games = library.toArray(new Game[0]);
         Arrays.sort(games, Comparator.comparingInt(Game::getRating).reversed());
@@ -201,6 +274,10 @@ public class GameLibrary
         endTask();
     }
     
+    /**
+     * Prints the name, rating, genres and hours played of every game in the library.
+     * Afterwards, waits for the user to press Enter and returns to the menu.
+     */
     public void listLibraryDetails() {
         for (Game g : library) {
             System.out.println("Name: " + g.getName());

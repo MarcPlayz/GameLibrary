@@ -13,9 +13,10 @@ public class Game{
     protected HashSet <Genre> genreTags;
     protected Genre genre;
     protected double hours;
+    protected String type;
+    
     public Game(String name) {
         this.name = name;
-        //this.tags =  tags;
         this.rating = 0;
         this.hours = 0;
         genreTags = new HashSet<>();

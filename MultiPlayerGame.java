@@ -12,6 +12,7 @@ public class MultiPlayerGame extends Game
     
     public MultiPlayerGame(String name) {
         super(name);
+        type = "Multiplayer";
         players = 1 + (int) (Math.random() * ((100 - 1) + 1));
     }
     

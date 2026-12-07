@@ -12,6 +12,7 @@ public class SinglePlayerGame extends Game
     
     public SinglePlayerGame(String name) {
         super(name);
+        type = "Singleplayer";
         completionPercent = 0;
     }
     
