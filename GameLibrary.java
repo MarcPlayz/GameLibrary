@@ -47,7 +47,7 @@ public class GameLibrary
         library.add(new MultiPlayerGame("Fortnite"));
         library.add(new MultiPlayerGame("Rocket League"));
     }
-    
+
     /**
      * Adds a game to the library, then prompts the user to assign genres to it.
      * Since the library is a set, adding a game that is already present does not create a duplicate.
@@ -70,14 +70,23 @@ public class GameLibrary
         System.out.println("What kind of game is " + name + "?");
         System.out.println("Singleplayer");
         System.out.println("Multiplayer");
-        String type = sc.nextLine().toLowerCase();
-        switch (type) {
-            case "singleplayer":
-                addGame(new SinglePlayerGame(name));
-                break;
-            case "multiplayer":
-                addGame(new MultiPlayerGame(name));
-                break;
+
+        boolean valid = false;
+        while(!valid){
+            String type = sc.nextLine().toLowerCase();
+            switch (type) {
+                case "singleplayer":
+                    addGame(new SinglePlayerGame(name));
+                    valid = true;
+                    break;
+                case "multiplayer":
+                    addGame(new MultiPlayerGame(name));
+                    valid = true;
+                    break;
+                default:
+                    System.out.println("Invalid entry. Try again.");
+                    continue;
+            }
         }
         System.out.println(name + " has been added to your library!");
         endTask();
@@ -98,7 +107,7 @@ public class GameLibrary
         }
         endTask();
     }
-    
+
     /**
      * Asks the user for a game name and prints that game's name, rating, genres and hours played.
      * Prints "Game does not exist" if no game in the library has that name.
@@ -123,7 +132,7 @@ public class GameLibrary
         }
         endTask();
     }
-    
+
     /**
      * Prints the main menu, reads the user's choice and runs the matching action:
      * add a game, list games, show game or library details, show top-rated games,
@@ -142,7 +151,8 @@ public class GameLibrary
         System.out.println("0. EXIT");
 
         while (!exit) {
-            switch (sc.nextLine()){
+            String option = sc.nextLine().toLowerCase();
+            switch (option){
                 case "1":
                     addNewGame();
                     break;
@@ -167,6 +177,9 @@ public class GameLibrary
                 case "0":
                     exit = true;
                     break;
+                default:
+                    System.out.println("Invalid entry. Try again.");
+                    continue;
             }
             return;
         }
@@ -181,7 +194,7 @@ public class GameLibrary
         sc.nextLine();
         printMenu();
     }
-    
+
     /**
      * Returns the set of games stored in this library.
      *
@@ -224,7 +237,7 @@ public class GameLibrary
         }
         endTask();
     }
-    
+
     /**
      * Asks the user which game they played and for how many hours, then adds the hours to
      * that game's total. The hours must be greater than 0; otherwise the user is asked again.
@@ -258,7 +271,7 @@ public class GameLibrary
         }
         endTask();
     }
-    
+
     /**
      * Prints every game's name and rating, sorted from the highest rating to the lowest.
      * Afterwards, waits for the user to press Enter and returns to the menu.
@@ -273,7 +286,7 @@ public class GameLibrary
         }
         endTask();
     }
-    
+
     /**
      * Prints the name, rating, genres and hours played of every game in the library.
      * Afterwards, waits for the user to press Enter and returns to the menu.
