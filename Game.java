@@ -4,8 +4,8 @@ import java.util.Scanner;
 /**
  * Write a description of class Game here.
  *
- * @author (your name)
- * @version (a version number or a date)
+ * @author (Marc, Peter and Diego)
+ * @version (2026-12-7)
  */
 public class Game{
     protected String name;
@@ -13,6 +13,11 @@ public class Game{
     protected HashSet <Genre> genreTags;
     protected Genre genre;
     protected double hours;
+    /**
+     * Creates a game with the given name, a rating of 0, 0 hours played and no genres.
+     *
+     * @param name the title of the game
+     */
     public Game(String name) {
         this.name = name;
         //this.tags =  tags;
@@ -20,7 +25,13 @@ public class Game{
         this.hours = 0;
         genreTags = new HashSet<>();
     }
-
+    
+    /**
+     * Asks the user (y/n) whether to add a genre to this game. If they answer "y", the available
+     * genres are listed and the genre they type is added, then the user is asked again so they can
+     * add more. Answering "n" stops, and any other answer is rejected and asked again.
+     * Genres that are not handled in the prompt (such as SANDBOX) are not added.
+     */
     public void addGenre(){
         Scanner scanner = new Scanner(System.in);
         if (genreTags.isEmpty()) {

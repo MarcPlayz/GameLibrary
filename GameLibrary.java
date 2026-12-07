@@ -36,14 +36,24 @@ public class GameLibrary
         System.out.println("What kind of game is " + name + "?");
         System.out.println("Singleplayer");
         System.out.println("Multiplayer");
-        String type = sc.nextLine().toLowerCase();
-        switch (type) {
+        
+        boolean valid = false;
+        while(!valid){
+            String type = sc.nextLine().toLowerCase();
+            switch (type) {
             case "singleplayer":
                 addGame(new SinglePlayerGame(name));
+                valid = true;
                 break;
             case "multiplayer":
                 addGame(new MultiPlayerGame(name));
+                valid = true;
                 break;
+            default:
+                System.out.println("Invalid entry. Try again.");
+                continue;
+                
+            }
         }
         System.out.println(name + " has been added to your library!");
         endTask();
@@ -94,7 +104,8 @@ public class GameLibrary
         System.out.println("0. EXIT");
 
         while (!exit) {
-            switch (sc.nextLine()){
+            String option = sc.nextLine().toLowerCase();
+            switch (option){
                 case "1":
                     addNewGame();
                     break;
@@ -119,6 +130,9 @@ public class GameLibrary
                 case "0":
                     exit = true;
                     break;
+                default:
+                    System.out.println("Invalid entry. Try again.");
+                    continue;
             }
             return;
         }
