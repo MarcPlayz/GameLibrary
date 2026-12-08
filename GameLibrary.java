@@ -2,6 +2,7 @@ import java.util.HashSet;
 import java.util.Scanner;
 import java.util.Arrays;
 import java.util.Comparator;
+import java.util.Random;
 
 /**
  * Write a description of class Library here.
@@ -40,12 +41,28 @@ public class GameLibrary
      * a new GameLibrary used in the unit tests starts empty.
      */
     public void addStarterGames() {
-        library.add(new SinglePlayerGame("GTA 6"));
-        library.add(new SinglePlayerGame("Zelda"));
-        library.add(new SinglePlayerGame("Cyberpunk"));
-        library.add(new MultiPlayerGame("Call of Duty"));
-        library.add(new MultiPlayerGame("Fortnite"));
-        library.add(new MultiPlayerGame("Rocket League"));
+        addStarter(new SinglePlayerGame("GTA 6"), Genre.ACTION, Genre.ADVENTURE);
+        addStarter(new SinglePlayerGame("Zelda"), Genre.ADVENTURE, Genre.ACTION);
+        addStarter(new SinglePlayerGame("Cyberpunk"), Genre.ACTION, Genre.ADVENTURE);
+        addStarter(new MultiPlayerGame("Call of Duty"), Genre.SHOOTER);
+        addStarter(new MultiPlayerGame("Fortnite"), Genre.ACTION, Genre.SURVIVAL);
+        addStarter(new MultiPlayerGame("Rocket League"), Genre.SPORTS);
+    }
+
+    /**
+     * Adds a game with the given genres to the library without asking the user,
+     * and gives the game a random rating.
+     *
+     * @param game the game to add
+     * @param genres the genres to tag the game with
+     */
+    private void addStarter(Game game, Genre... genres) {
+        for (Genre g : genres) {
+            game.addGenre(g);
+        }
+        library.add(game);
+        Random rand = new Random();
+        game.setRating(rand.nextInt(6));
     }
 
     /**

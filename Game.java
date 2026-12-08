@@ -99,6 +99,15 @@ public class Game{
         }
     }
 
+    /**
+     * Adds a genre to this game without asking the user.
+     *
+     * @param newGenre the genre to add
+     */
+    public void addGenre(Genre newGenre) {
+        genreTags.add(newGenre);
+    }
+
     public String getName(){
         return name;
     }
