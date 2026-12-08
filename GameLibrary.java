@@ -67,6 +67,14 @@ public class GameLibrary
     public void addNewGame() {
         System.out.println("Enter game title:");
         String name = sc.nextLine();
+        // Checks if the game exists already
+        for (Game g : library) {
+            if (g.getName().equalsIgnoreCase(name)) {
+                System.out.println("Game already exists");
+                endTask();
+                return;
+            }
+        }
         System.out.println("What kind of game is " + name + "?");
         System.out.println("Singleplayer");
         System.out.println("Multiplayer");
