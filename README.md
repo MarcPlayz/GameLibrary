@@ -4,10 +4,23 @@
 
 **PURPOSE OF PROJECT:** School Project
 
-**VERSION or DATE:** Nov 25th, 2026 | V1
-
-**HOW TO START THIS PROJECT:** n/a
+**VERSION or DATE:** Dec 7th, 2026 | v1.0
 
 **AUTHORS:** Marc-Aurelio Cambiotti, Peter Aspiotis, Diego Sanchez-Pereyra
 
-**USER INSTRUCTIONS:** n/a
+## How to start this project
+ 
+### In BlueJ
+ 
+1. Open the project folder in BlueJ.
+2. Right-click the `GameLibrary` class and choose `void main(String[] args)`.
+
+### Outside BlueJ (terminal)
+
+1. Download `GameLibrary.jar` from the [Releases](../../releases) page.
+2. Open a terminal in the directory containing `GameLibrary.jar`.
+3. Run the command below:
+
+```
+java -jar GameLibrary.jar
+```
