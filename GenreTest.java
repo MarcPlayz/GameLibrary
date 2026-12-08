@@ -10,8 +10,8 @@ import java.util.Arrays;
 /**
  * The test class GenreTest.
  *
- * @author  (your name)
- * @version (a version number or a date)
+ * @author Marc, Diego, Peter
+ * @version 2026-12-7
  */
 public class GenreTest
 {
@@ -26,6 +26,9 @@ public class GenreTest
     }
 
     // Peters test 2
+    /**
+     * Checks that the Genre enum contains all the expected genres.
+     */
     @Test
     public void containsAllExpectedGenres()
     {

@@ -7,7 +7,7 @@ import java.util.Comparator;
  * Write a description of class Library here.
  *
  * @author Marc, Diego, Peter
- * @version December 7, 2026
+ * @version 2026-12-7
  */
 public class GameLibrary
 {
@@ -117,7 +117,7 @@ public class GameLibrary
     }
 
     /**
-     * Asks the user for a game name and prints that game's name, rating, genres and hours played.
+     * Asks the user for a game name and prints that game's name, type, rating, genres and hours played.
      * Prints "Game does not exist" if no game in the library has that name.
      * Afterwards, waits for the user to press Enter and returns to the menu.
      */
@@ -130,6 +130,7 @@ public class GameLibrary
             if (g.getName().equals(game)) {
                 found = true;
                 System.out.println("Name: " + g.getName());
+                System.out.println("Type: " + g.getType());
                 System.out.println("Rating: " + g.getRating());
                 System.out.println("Genres: " + g.getGenreTags());
                 System.out.println("Hours played: " + g.getHours());

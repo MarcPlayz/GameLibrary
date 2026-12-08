@@ -1,9 +1,9 @@
 
 /**
- * Enumeration class Genre - write a description of the enum class here
+ * Enumeration class Genre
  *
- * @author (your name here)
- * @version (version number or date here)
+ * @author Marc, Diego, Peter
+ * @version 2026-12-7
  */
 public enum Genre
 {

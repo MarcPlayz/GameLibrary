@@ -8,12 +8,15 @@ import org.junit.jupiter.api.Test;
 /**
  * The test class newLibraryShouldBeEmpty.
  *
- * @author  (your name)
- * @version (a version number or a date)
+ * @author Marc, Diego, Peter
+ * @version 2026-12-7
  */
 public class newLibraryShouldBeEmpty
 {
     // Diegos unit test 1
+    /**
+     * Checks that a new library contains no games.
+     */
     @Test
     public void newLibraryShouldBeEmpty()
     {

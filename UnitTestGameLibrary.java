@@ -8,8 +8,8 @@ import org.junit.jupiter.api.Test;
 /**
  * The test class UnitTestGameLibrary.
  *
- * @author  (your name)
- * @version (a version number or a date)
+ * @author Marc, Diego, Peter
+ * @version 2026-12-7
  */
 public class UnitTestGameLibrary
 {
@@ -40,12 +40,18 @@ public class UnitTestGameLibrary
     {
     }
 
+    /**
+     * Checks that a GameLibrary can be created without errors.
+     */
     @Test
     public void GameLibraryTest()
     {
         GameLibrary gameLibr1 = new GameLibrary();
     }
 
+    /**
+     * Checks that a game returns the name it was created with and the rating that was set.
+     */
     @Test
     public void testGetter()
     {

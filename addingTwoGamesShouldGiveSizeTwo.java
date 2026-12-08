@@ -5,9 +5,18 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+/**
+ * The test class addingTwoGamesShouldGiveSizeTwo.
+ *
+ * @author Marc, Diego, Peter
+ * @version 2026-12-7
+ */
 public class addingTwoGamesShouldGiveSizeTwo
 {
     // Diegos unit test 2
+    /**
+     * Checks that adding two different games to the library gives a size of 2.
+     */
     @Test
     public void addingTwoGamesShouldGiveSizeTwo()
     {

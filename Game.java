@@ -2,10 +2,12 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Scanner;
 /**
- * Write a description of class Game here.
+ * A game in the user's library. It stores the game's name, rating (0 to 5),
+ * hours played, genres and type (Singleplayer or Multiplayer, set by the subclasses).
+ * Use {@link SinglePlayerGame} or {@link MultiPlayerGame} for the specific game types.
  *
- * @author (Marc, Peter and Diego)
- * @version (2026-12-7)
+ * @author Marc, Peter and Diego
+ * @version 2026-12-7
  */
 public class Game{
     protected String name;
@@ -115,6 +117,10 @@ public class Game{
 
     public double getHours() {
         return hours;
+    }
+    
+    public String getType() {
+        return type;
     }
 
     public String getGenreTags() {

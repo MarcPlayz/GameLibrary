@@ -8,8 +8,8 @@ import org.junit.jupiter.api.Test;
 /**
  * The test class GameAddGenreTest.
  *
- * @author  (your name)
- * @version (a version number or a date)
+ * @author Marc, Diego, Peter
+ * @version 2026-12-7
  */
 public class GameTest
 {
@@ -37,6 +37,9 @@ public class GameTest
     }
     
     // Marcs test 1
+    /**
+     * Checks that a new game has a rating of 0, 0 hours played and no genres.
+     */
     @Test
     public void startsWithDefaultRatingHoursAndGenres()
     {
@@ -45,6 +48,9 @@ public class GameTest
         assertEquals("", game.getGenreTags());
     }
     
+    /**
+     * Checks that a new game has 0 hours played.
+     */
     @Test
     public void newGameHasZeroHours()
     {
@@ -52,6 +58,9 @@ public class GameTest
     }
     
     // Marcs test 2
+    /**
+     * Checks that adding hours more than once adds them together.
+     */
     @Test
     public void addingHoursMultipleTimesAccumulates()
     {

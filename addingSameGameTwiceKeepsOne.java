@@ -8,12 +8,15 @@ import org.junit.jupiter.api.Test;
 /**
  * The test class addingSameGameTwiceKeepsOne.
  *
- * @author  (your name)
- * @version (a version number or a date)
+ * @author Marc, Diego, Peter
+ * @version 2026-12-7
  */
 public class addingSameGameTwiceKeepsOne
 {
     // Peters unit test 1
+    /**
+     * Checks that adding the same game object to the library twice leaves only one copy.
+     */
     @Test
     public void addingSameGameTwiceKeepsOne()
     {
